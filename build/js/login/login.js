@@ -94,8 +94,9 @@ function submit() {
 
                   localStorage.setItem("docname", docname.username);
                   localStorage.setItem("doc_registerId", docname.registerId);
-                  history.pushState({ page: "dashboard" }, "Title", "../production/dashboard.html");
-                  location.replace("dashboard.html");
+                  // history.pushState({ page: "dashboard" }, "Title", "../production/dashboard.html");
+                  // location.replace("dashboard.html");
+                  window.location.href = "../production/dashboard.html";
                 });
               } else {
                 showToast("Permits only Doctor Account");

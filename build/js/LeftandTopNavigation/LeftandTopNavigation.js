@@ -76,9 +76,11 @@ function logout() {
   localStorage.removeItem("patient_unique_id");
   localStorage.removeItem("doctor_id");
   localStorage.removeItem("docname");
+  sessionStorage.removeItem("bk_patient_unique_id");
+  sessionStorage.removeItem("bk_sessiontimestamp");
 
   // Redirect the user to the login page or home page
-  window.location.href = "login.html"; // Change "login.html" to the appropriate URL
+  window.location.replace("login.html"); // Use replace to prevent back navigation to the dashboard
 }
 
 const id = localStorage.getItem("patient_unique_id");
@@ -241,7 +243,7 @@ document.addEventListener("click", function (e) {
       try {
         if (document.getElementById("PatientName")) document.getElementById("PatientName").innerHTML = "Name: " + patientname;
         if (document.getElementById("PatientGender")) document.getElementById("PatientGender").innerHTML = "Gender: " + gender;
-        if (document.getElementById("PatientAge")) document.getElementById("PatientAge").innerHTML = "Age: " + age + "Years";
+        if (document.getElementById("PatientAge")) document.getElementById("PatientAge").innerHTML = "Age: " + age + " Years";
 
       } catch (e) {
         console.error("Unable to set innerHTML", e);

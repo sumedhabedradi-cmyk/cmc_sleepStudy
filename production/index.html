@@ -11,6 +11,20 @@
   <link rel="icon" href="images/svasthyaicon2.ico" type="image/ico" />
 
   <title>Svasthya | Live and History</title>
+  <!-- Added this script to handle patient ID persistence -->
+  <script>
+    try {
+      if (!localStorage.getItem("patient_unique_id") && localStorage.getItem("doctor_id")) {
+        var bkId = sessionStorage.getItem("bk_patient_unique_id");
+        var bkTs = sessionStorage.getItem("bk_sessiontimestamp");
+        if (bkId) {
+          localStorage.setItem("patient_unique_id", bkId);
+          if (bkTs) localStorage.setItem("sessiontimestamp", bkTs);
+        }
+      }
+    } catch (e) {}
+  </script>
+
   <script type="module" src="../build/js/firebase/config.js"></script>
 
   <script type="module" src="../build/js/videoCall/index.js"></script>
@@ -124,10 +138,18 @@
               <span><a id="logout"><i class="fa fa-power-off"></i> Logout</a></th>
           </div>
           <script>
+            // function dashboardclick() {
+            //   localStorage.removeItem("patient_unique_id");
+            //   location.replace("dashboard.html");
+            // }
             function dashboardclick() {
-              localStorage.removeItem("patient_unique_id");
-              location.replace("dashboard.html");
-            }
+              try {
+                    sessionStorage.setItem("bk_patient_unique_id", localStorage.getItem("patient_unique_id") || "");
+                    sessionStorage.setItem("bk_sessiontimestamp", localStorage.getItem("sessiontimestamp") || "");
+                  } catch (e) {}
+                  localStorage.removeItem("patient_unique_id");   // same as before
+                  location.replace("dashboard.html");
+              }
           </script>
           <div class="Lefthand"></div>
                
@@ -568,7 +590,7 @@
       </script>
 
       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-      <div class="version-badge">Version 0.8.3</div>
+      <div class="version-badge">Version 0.8.4</div>
 </body>
 <script>
   (function () {

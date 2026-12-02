@@ -2047,7 +2047,22 @@ span.right {
 /* scroll area = screen minus top nav (57px) minus toggle bar (44px) */
 .nav-md .container.body #SessionDetails.right_col,
 .nav-sm .container.body #SessionDetails.right_col {
-  height: calc(100dvh - 101px);
+  /* to get multiple scroll bar keep only   height: calc(100dvh - 101px) and comment out rest of the code*/
+  box-sizing: border-box !important;
+  display: flow-root;
+  height: calc(100dvh - 101px) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 101px) !important;
+  overflow-y: auto;
+  padding-bottom: 0 !important; /* spacer below handles it */
+}
+
+.nav-md .container.body #SessionDetails.right_col::after,
+.nav-sm .container.body #SessionDetails.right_col::after {
+  content: "";
+  display: block;
+  clear: both;
+  height: 30px;
 }
 
 /* .restore-wrap > label:first-child {
@@ -2159,3 +2174,12 @@ span.right {
 /* !important because the old per-chart heights may be set in LiveRightColomn.css */
 .combined-panel .combined-chart { width: 100%; height: 170px !important; }
 .combined-panel .combined-chart--last { height: 240px !important; } /* room for X labels + slider */
+
+/* Session report page only: .right_col is the single scroller */
+/* To get multiple scroll bar in live page comment below html code */
+html:has(#SessionDetails),
+body:has(#SessionDetails) {
+  height: 100%;
+  overflow: hidden;
+}
+
