@@ -178,7 +178,7 @@ if (id) {
       }
     }
   })
-document.addEventListener("click", function (e) {
+document.addEventListener("click", async function (e) {  
   const el = e.target.closest(".session-link");
   if (!el) return;
 
@@ -187,10 +187,20 @@ document.addEventListener("click", function (e) {
     .forEach(x => x.classList.remove("active"));
 
   el.classList.add("active");
+  // scroll to top 
+  const toTop = () => {                                       // 2. add this helper
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const p = document.getElementById("SessionDetails");
+    if (p) p.scrollTop = 0;
+  };
 
   // fetch data
   console.log("datet", el.dataset.ts);
-  getAllParameters(el.dataset.ts);
+  toTop();                                                    // scroll up now
+  await getAllParameters(el.dataset.ts);                      // 3. add await
+  toTop();                                                    
 });
 
 
