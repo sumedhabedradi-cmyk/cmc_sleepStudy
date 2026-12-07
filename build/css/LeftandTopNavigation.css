@@ -892,8 +892,11 @@ a:focus {
 }
 
 .site_title:hover,
-.site_title:focus {
+.site_title:focus,
+.site_title:active {
   text-decoration: none;
+  outline: none;
+  box-shadow: none;
 }
 
 .nav.top_menu>li>a {
