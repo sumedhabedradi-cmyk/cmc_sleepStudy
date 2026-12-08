@@ -1,4 +1,5 @@
 export async function patient_details(patient_info) {
+
   console.log("patientinfo", patient_info)
 
   function sortFunction(a, b) {
@@ -31,10 +32,19 @@ export async function patient_details(patient_info) {
 
      products.innerHTML = "";
 
-    //console.log("1", patient_info.length);
-    for (var i = 0; i < patient_info.length; i++) {
-      createCard(patient_info[i]);
+      const sortedPatients = sortPatientCards(patient_info);
+
+    // //console.log("1", patient_info.length);
+    // for (var i = 0; i < patient_info.length; i++) {
+    //   createCard(patient_info[i]);
+    // }
+
+
+        // //console.log("1", patient_info.length);
+    for (var i = 0; i < sortedPatients.length; i++) {
+      createCard(sortedPatients[i].patient);
     }
+
 
     function createCard(patientDetails) {
 
@@ -70,8 +80,10 @@ export async function patient_details(patient_info) {
           statusClass = "status-complete";
           break;
       }
+      // let code =`
+			// 	<div class="card shadow-sm border-0 rounded-4 black-card id=${patient_id_no}">
       let code =`
-				<div class="card shadow-sm border-0 rounded-4 black-card id=${patient_id_no}">
+    <div id="border${patient_id_no}" class="card shadow-sm border-0 rounded-4 black-card">
 
     <!-- HEADER -->
      
@@ -185,10 +197,10 @@ export async function patient_details(patient_info) {
     const items = products.children;
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
-      /// const sessionTimestamp = localStorage.getItem("sessiontimestamp");
-      item.addEventListener("click", function (index) {
+      const patient = sortedPatients[i].patient;   // added
+      item.addEventListener("click", function () {
         history.pushState({ page: "index" }, "Title", "../production/index.html");
-        cardclick(patient_info[i][5], patient_info[i][6]);
+        cardclick(patient[5], patient[6]);         // was patient_info[i]
       });
     }
 
@@ -200,6 +212,41 @@ export async function patient_details(patient_info) {
     loader.classList.add("loader--hidden");
   }
 }
+
+const PATIENT_VITALS_TIMESTAMP_FOR_SORTING_INDEX = 6;
+const PATIENT_ID_INDEX = 5;
+export function sortPatientCards(patient_info) {
+    const products = document.getElementById("p_details");
+    if (!products || !Array.isArray(patient_info)) {
+        return;
+    }
+
+
+
+    const sortedPatients = patient_info
+        .map((patient, index) => {
+            const rawTimestamp = patient[PATIENT_VITALS_TIMESTAMP_FOR_SORTING_INDEX];
+            const timestamp = rawTimestamp == null ? Number.NaN : Number(rawTimestamp);
+            return {
+                patient,
+                index,
+                timestamp: Number.isFinite(timestamp) ? timestamp : Number.NEGATIVE_INFINITY,
+            };
+        })
+        .sort((a, b) => b.timestamp - a.timestamp);
+
+
+    sortedPatients.forEach(({ patient }) => {
+        const patientId = patient[PATIENT_ID_INDEX];
+        const card = document.getElementById("border" + patientId);
+        if (card && card.parentElement === products) {
+            products.appendChild(card);
+        }
+    });
+
+    return sortedPatients;
+}
+
 
 function refreshews(ews_value, ews_color, ID) {
   var ewsvId = "ewsv" + ID;
